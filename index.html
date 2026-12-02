@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speak Better Academy – التسجيل</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--p:#5b21b6;--p2:#7c3aed;--lp:#ede9fe;--lp2:#ddd6fe;--w:#fff;--t:#2e1065;--m:#6b5b95}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 Cairo,system-ui,sans-serif;color:var(--t);background:linear-gradient(160deg,var(--lp) 0%,#fff 60%);min-height:100vh}
+.wrap{max-width:580px;margin:0 auto;padding:24px 16px 60px}.wide{max-width:1000px}
+header{text-align:center;padding:10px 0 16px}
+h1{font:700 2rem/1.1 Fraunces,Georgia,serif;color:var(--p);margin:0 0 4px}
+header p{margin:0;color:var(--m)}
+.hero{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(155deg,#2e1065 0%,#5b21b6 55%,#7c3aed 100%);color:#fff;text-align:center;padding:34px 18px 30px;min-height:calc(100vh - 48px);display:flex;align-items:center;justify-content:center;margin-bottom:26px;box-shadow:0 20px 50px #2e106544}
+.hin{position:relative;z-index:1;width:100%}
+.orb{position:absolute;border-radius:50%;filter:blur(40px)}
+.o1{width:220px;height:220px;background:#f4c95d;top:-70px;left:-60px;opacity:.28}
+.o2{width:260px;height:260px;background:#c4b5fd;bottom:-90px;right:-80px;opacity:.5}
+.tag{display:inline-block;border:1px solid #ffffff55;border-radius:999px;padding:4px 14px;font-size:.9rem;margin-bottom:14px;background:#ffffff14}
+.hero h1{color:#fff;font-size:clamp(2.4rem,11vw,3.6rem);line-height:1.05;margin:0 0 10px;text-shadow:0 4px 20px #0004}
+.sub{color:#e9d5ff;margin-bottom:26px}
+.vn{background:#ffffff1c;border:1px solid #ffffff40;backdrop-filter:blur(8px);border-radius:22px;padding:16px;text-align:right}
+.who{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#f4c95d,#f59e0b);color:#2e1065;display:grid;place-items:center;font:700 1.2rem Fraunces,serif}
+.who small{display:block;color:#e9d5ff;font-size:.8rem}
+.pl{display:flex;align-items:center;gap:12px}
+.pb{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:#f4c95d;color:#2e1065;font-size:1.2rem;cursor:pointer;animation:pulse2 1.8s infinite}
+.playing .pb{animation:none}
+@keyframes pulse2{0%{box-shadow:0 0 0 0 #f4c95daa}70%{box-shadow:0 0 0 14px #f4c95d00}100%{box-shadow:0 0 0 0 #f4c95d00}}
+.wave{flex:1;display:flex;align-items:center;gap:3px;height:40px;cursor:pointer}
+.wave i{flex:1;background:#ffffff55;border-radius:3px;min-width:2px}.wave i.on{background:#f4c95d}
+.playing .wave i{animation:bar .9s ease-in-out infinite alternate}
+@keyframes bar{to{transform:scaleY(.5)}}
+.tm{font-size:.8rem;color:#e9d5ff;direction:ltr;min-width:34px}
+.gift{margin-top:12px;background:#f4c95d22;border:1px dashed #f4c95d;color:#fde68a;border-radius:12px;padding:8px 12px;font-weight:700;font-size:.95rem}
+.cta{margin-top:20px;border:0;border-radius:999px;background:#fff;color:var(--p);font:700 1.05rem Cairo,sans-serif;padding:13px 30px;cursor:pointer;box-shadow:0 8px 20px #0003}
+.en{display:inline-block;direction:ltr;unicode-bidi:isolate;font-weight:600;font-size:.82em;opacity:.75;margin-inline-start:6px}
+.opt .en{display:block;margin:0}
+.tabs{display:flex;background:var(--lp2);border-radius:14px;padding:4px;margin-bottom:16px}
+.tabs button{flex:1;border:0;background:none;padding:11px;border-radius:11px;font:700 1rem Cairo,sans-serif;color:var(--p);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--p);color:var(--w)}
+.card{background:var(--w);border:2px solid var(--lp2);border-radius:20px;padding:22px}
+label,.lb{display:block;font-weight:700;margin:14px 0 5px}
+input,select,textarea{width:100%;padding:12px 14px;border:2px solid var(--lp2);border-radius:12px;font:inherit;color:var(--t);background:var(--w)}
+input[type=tel],input[type=number],input[type=password]{direction:ltr;text-align:right}
+textarea{resize:vertical;min-height:70px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--p2);outline-offset:1px}
+.hint{font-size:.85rem;color:var(--m);margin-top:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--lp2);border-radius:14px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font-weight:600}
+.opt input{width:auto;margin-top:6px;accent-color:var(--p)}
+.opt:has(input:checked){border-color:var(--p);background:var(--lp)}
+.btn{width:100%;margin-top:20px;padding:13px;border:0;border-radius:14px;background:var(--p);color:var(--w);font:700 1.05rem Cairo,sans-serif;cursor:pointer}
+.btn:hover{background:var(--p2)}.btn:disabled{opacity:.6}
+.btn.ghost{background:var(--lp);color:var(--p);margin:0;width:auto;padding:9px 16px}
+.btn.sm{margin:8px 0 0;padding:9px;font-size:.9rem;background:var(--lp);color:var(--p)}
+.msg{margin-top:14px;padding:12px 14px;border-radius:12px;display:none}
+.msg.ok{display:block;background:var(--lp);color:var(--p)}.msg.err{display:block;background:#fee2e2;color:#991b1b}
+.msg#amsg{margin:0 0 12px}
+.admin-link{text-align:center;margin-top:24px}.admin-link a{color:var(--m);font-size:.9rem;cursor:pointer;text-decoration:underline}
+.hidden{display:none!important}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.bar input{flex:1;min-width:150px;padding:9px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:2px solid var(--lp2);background:var(--w);color:var(--p);border-radius:999px;padding:6px 13px;font:700 .88rem Cairo,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--p);color:var(--w);border-color:var(--p)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.mc{background:var(--w);border:2px solid var(--lp2);border-radius:18px;padding:16px;border-top:6px solid var(--c,var(--p))}
+.mt{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.mt h3{margin:0;font-size:1.1rem}.date{font-size:.78rem;color:var(--m)}
+.badge{display:inline-block;background:var(--lp);color:var(--p);border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700;margin:4px 0 0 4px}
+.steps{display:flex;gap:4px;margin:12px 0 6px}.steps i{flex:1;height:7px;border-radius:4px;background:var(--lp2)}.steps i.on{background:var(--c)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--lp);font-size:.92rem;align-items:center}
+.row b{color:var(--m);font-weight:600;white-space:nowrap}.row span{text-align:left;word-break:break-word}
+.row a{color:var(--p2);font-weight:700;text-decoration:none;margin-right:8px}
+select.st{margin-top:8px;font:700 .88rem Cairo,sans-serif;padding:8px 10px;border-radius:10px}
+.mc textarea{margin-top:8px;min-height:44px;padding:8px 10px;border-radius:10px}
+.del{border:0;background:#fee2e2;color:#991b1b;border-radius:8px;padding:6px 10px;font:700 .85rem Cairo,sans-serif;cursor:pointer;margin-top:8px}
+@media(max-width:420px){.two{grid-template-columns:1fr}}
+</style></head><body>
+<div class="wrap" id="wrap">
+<section id="reg">
+ <div class="hero" id="hero">
+  <div class="orb o1"></div><div class="orb o2"></div>
+  <div class="hin">
+   <span class="tag">مرحبا بك مع</span>
+   <h1>Speak Better<br>Academy</h1>
+   <div class="sub" dir="ltr">Where speaking English feels natural.</div>
+   <div class="vn">
+    <div class="who"><span class="av">N</span><div><b>رسالة من الأستاذة نور 💌</b></div></div>
+    <div class="pl"><button class="pb" id="play" type="button" aria-label="تشغيل">▶</button><div class="wave" id="wave"></div><span class="tm" id="tm">0:00</span></div>
+    <div class="gift">🎁 اسمع للآخر… فيها gift card تستناك!<br><span class="en" style="margin:0">Listen to the end, a gift card is waiting for you!</span></div>
+   </div>
+   <button class="cta" id="cta" type="button">ابدأ التسجيل <span class="en">Start</span> ↓</button>
+  </div>
+  <audio id="aud" preload="metadata" src="welcome.mp3"></audio>
+ </div>
+ <div id="formarea">
+ <div class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-g="Adults">الكبار <span class="en">Adults</span></button>
+  <button role="tab" aria-selected="false" data-g="Kids">الأطفال <span class="en">Kids</span></button>
+ </div>
+ <form class="card" id="form" novalidate>
+  <label for="name" id="nl">الاسم و اللقب <span class="en">Full name</span></label>
+  <input id="name" autocomplete="name" required>
+  <label for="age">العمر <span class="en">Age</span></label>
+  <input id="age" type="number" inputmode="numeric" required>
+  <div class="hint" id="agehint"></div>
+  <label for="admin">اسم الأدمن الذي قام بتسجيلك <span class="en">Name of the admin who registered you</span></label>
+  <input id="admin" required>
+  <div class="two">
+   <div><label for="ph1">رقم الهاتف 1 <span class="en">Phone 1</span></label><input id="ph1" type="tel" inputmode="tel" autocomplete="tel" required></div>
+   <div><label for="ph2">رقم الهاتف 2 <span class="en">Phone 2</span></label><input id="ph2" type="tel" inputmode="tel" required></div>
+  </div>
+  <div class="hint">يجب أن يكون الرقمان مختلفين · The two numbers must be different</div>
+  <label for="ig">رابط الانستغرام <span class="en">Instagram link</span></label>
+  <input id="ig" dir="ltr" style="text-align:left" placeholder="https://instagram.com/username" required>
+  <div class="lb">ماذا تفضّل؟ <span class="en">What do you prefer?</span></div>
+  <label class="opt"><input type="radio" name="level" value="exam"> <span>أريد إنجاز امتحان المستوى<span class="en">I want to take the level test</span></span></label>
+  <label class="opt"><input type="radio" name="level" value="zero"> <span>أريد البداية من الصفر للحصول على قاعدة لغوية جيّدة<span class="en">I want to start from zero to build a solid language foundation</span></span></label>
+  <label for="loc">موقعك (الولاية أو البلدية) <span class="en">Your location (wilaya or town)</span></label>
+  <input id="loc" placeholder="مثال: بومرداس، برج منايل · e.g. Boumerdès, Bordj Menaïel" required>
+  <button class="btn sm" id="gps" type="button">📍 استعمل موقعي الحالي (اختياري) <span class="en">Use my current location (optional)</span></button>
+  <div class="hint" id="gpsok"></div>
+  <div class="hint">الولاية أو البلدية تكفي · Wilaya or town is enough</div>
+  <button class="btn" type="submit" id="go">سجّل <span class="en">Register</span></button>
+  <div class="msg" id="msg" role="status"></div>
+ </form>
+ </div>
+ <div class="admin-link"><a id="toAdmin">دخول الأستاذة · Teacher login</a></div>
+</section>
+
+<section id="login" class="hidden">
+ <form class="card" id="lform">
+  <label for="pw">كلمة سر الأستاذة</label>
+  <input id="pw" type="password" autocomplete="current-password" required>
+  <button class="btn" type="submit">دخول</button>
+  <div class="msg" id="lmsg" role="status"></div>
+ </form>
+ <div class="admin-link"><a id="back1">العودة للتسجيل</a></div>
+</section>
+
+<section id="dash" class="hidden">
+ <div class="bar">
+  <input id="q" placeholder="بحث بالاسم أو الهاتف أو الأدمن">
+  <button class="btn ghost" id="csv">تحميل CSV</button>
+  <button class="btn ghost" id="out">خروج</button>
+ </div>
+ <div class="chips" id="chips"></div>
+ <div class="msg" id="amsg" role="status"></div>
+ <div class="grid" id="rows"></div>
+ <p class="hint" id="count"></p>
+</section>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getDatabase, ref, push, onValue, update, remove } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAFHgZI1zXYmFXvkscccm9hSMv_CMjZS_A",
+  authDomain: "nourelhouda-1a103.firebaseapp.com",
+  databaseURL: "https://nourelhouda-1a103-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "nourelhouda-1a103",
+  storageBucket: "nourelhouda-1a103.firebasestorage.app",
+  messagingSenderId: "191077746838",
+  appId: "1:191077746838:web:3f05b3e26c3087486b1ab7",
+  measurementId: "G-4FWCL9RPJB"
+};
+// Teacher password (checked inside this page, no Firebase account needed).
+const TEACHER_PASSWORD = "12345678910NH@@";
+
+const db = getDatabase(initializeApp(firebaseConfig));
+const $ = id => document.getElementById(id);
+let group = "Adults", geo = "", data = [], unsub = null, filt = "all";
+const S = ["تم التسجيل في انتظار الاتصال","تم الاتصال في انتظار نتيجة الامتحان","تم الامتحان في انتظار الانضمام للمجموعة والدفع","تم الدفع"];
+const SC = ["#f59e0b","#3b82f6","#8b5cf6","#22c55e"];
+const LV = {exam:"📝 امتحان المستوى", zero:"🌱 البداية من الصفر"};
+
+function show(id){ ["reg","login","dash"].forEach(s => $(s).classList.toggle("hidden", s !== id)); $("wrap").classList.toggle("wide", id === "dash"); }
+function say(el, cls, t){ el.className = "msg " + cls; el.textContent = t; }
+function setGroup(g){
+  group = g;
+  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.g === g));
+  $("nl").innerHTML = g === "Kids" ? 'الاسم و اللقب (الطفل) <span class="en">Child\'s full name</span>' : 'الاسم و اللقب <span class="en">Full name</span>';
+  $("agehint").textContent = g === "Kids" ? "من 4 إلى 17 سنة · Ages 4 to 17" : "18 سنة فما فوق · Ages 18 and over";
+  $("msg").className = "msg";
+}
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { if (b.dataset.g !== group) { $("form").reset(); geo = ""; $("gpsok").textContent = ""; } setGroup(b.dataset.g); });
+setGroup("Adults");
+
+const a = $("aud"), wv = $("wave"), N = 36, bars = [];
+for (let i = 0; i < N; i++) { const b = document.createElement("i"); b.style.height = (25 + Math.abs(Math.sin(i * 1.7)) * 60 + (i % 5) * 4) + "%"; b.style.animationDelay = (i % 7) * 0.12 + "s"; wv.appendChild(b); bars.push(b); }
+const fmt = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2,"0"); };
+a.onloadedmetadata = () => $("tm").textContent = fmt(a.duration);
+$("play").onclick = () => a.paused ? a.play().catch(() => {}) : a.pause();
+a.onplay = () => { $("hero").classList.add("playing"); $("play").textContent = "⏸"; };
+a.onpause = () => { $("hero").classList.remove("playing"); $("play").textContent = "▶"; };
+a.onended = () => { a.currentTime = 0; bars.forEach(b => b.classList.remove("on")); $("tm").textContent = fmt(a.duration); };
+a.ontimeupdate = () => { const f = a.currentTime / (a.duration || 1); bars.forEach((b,i) => b.classList.toggle("on", i / N < f)); $("tm").textContent = fmt(a.duration - a.currentTime); };
+wv.onclick = e => { const r = wv.getBoundingClientRect(); if (a.duration) a.currentTime = a.duration * (r.right - e.clientX) / r.width; };
+$("cta").onclick = () => $("formarea").scrollIntoView({behavior:"smooth"});
+$("gps").onclick = () => {
+  if (!navigator.geolocation) return ($("gpsok").textContent = "المتصفح لا يدعم تحديد الموقع · Location is not supported");
+  $("gpsok").textContent = "جاري تحديد الموقع… · Locating…";
+  navigator.geolocation.getCurrentPosition(
+    p => { geo = "https://www.google.com/maps?q=" + p.coords.latitude + "," + p.coords.longitude; $("gpsok").textContent = "✅ تم التقاط موقعك · Location captured"; },
+    () => { geo = ""; $("gpsok").textContent = "تعذّر تحديد الموقع، اكتب الولاية أو البلدية · Could not get location, type your wilaya or town"; },
+    {enableHighAccuracy:true, timeout:12000});
+};
+
+const dg = v => String(v).replace(/\D/g,"");
+function why(e){
+  const c = String((e && (e.code || e.message)) || "").toLowerCase();
+  if (c === "timeout" || !navigator.onLine) return ["لا يوجد اتصال بالإنترنت أو الاتصال ضعيف، أعد المحاولة","No internet or a very slow connection, try again"];
+  if (c.includes("permission")) return ["قاعدة البيانات رفضت المعلومات (قواعد Firebase تحتاج تحديثاً)","The database rejected the data (Firebase rules need updating)"];
+  return ["خطأ غير معروف (" + c + ")","Unknown error (" + c + ")"];
+}
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  const lv = document.querySelector("input[name=level]:checked");
+  const v = {name:$("name").value.trim(), age:+$("age").value, admin:$("admin").value.trim(), phone:$("ph1").value.trim(), phone2:$("ph2").value.trim(), instagram:$("ig").value.trim(), location:$("loc").value.trim()};
+  if (!v.name || !v.admin || !v.phone || !v.phone2 || !v.instagram || !v.location || !lv) return say($("msg"),"err","املأ جميع الخانات واختر نوع البداية. · Please fill in every field and choose an option.");
+  const okAge = Number.isInteger(v.age) && (group === "Kids" ? v.age >= 4 && v.age <= 17 : v.age >= 18 && v.age <= 99);
+  if (!okAge) return say($("msg"),"err", group === "Kids" ? "تسجيل الأطفال من 4 إلى 17 سنة. · Kids registration is for ages 4 to 17." : "تسجيل الكبار من 18 سنة فما فوق. · Adult registration is for ages 18 and over.");
+  const re = /^\+?[0-9 ()-]{8,16}$/;
+  if (!re.test(v.phone) || !re.test(v.phone2)) return say($("msg"),"err","أدخل رقمي هاتف صحيحين. · Enter two valid phone numbers.");
+  if (!/^(https?:\/\/)?(www\.)?instagram\.com\/\S+$/i.test(v.instagram)) return say($("msg"),"err","الصق رابط انستغرام كاملاً. · Paste your full Instagram link.");
+  if (dg(v.phone) === dg(v.phone2)) return say($("msg"),"err","يجب أن يكون الرقمان مختلفين. · The two numbers must be different.");
+  $("go").disabled = true;
+  try {
+    const d = new Date(), p = n => String(n).padStart(2,"0");
+    await Promise.race([new Promise((_,rej) => setTimeout(() => rej({code:"timeout"}), 12000)), push(ref(db,"registrations"), {
+      group, name:v.name, age:v.age, admin:v.admin, phone:v.phone, phone2:v.phone2, instagram:v.instagram, level:lv.value, location:v.location, geo, status:S[0], note:"",
+      date: d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes())
+    })]);
+    $("form").reset(); geo = ""; $("gpsok").textContent = ""; say($("msg"),"ok","تم تسجيلك بنجاح 🎉 سنتصل بك قريباً. · You are registered! We will call you soon.");
+  } catch(e){ const w = why(e); say($("msg"),"err","فشل التسجيل: " + w[0] + " · Registration failed: " + w[1]); }
+  $("go").disabled = false;
+};
+
+$("toAdmin").onclick = () => show("login");
+$("back1").onclick = () => show("reg");
+
+const FILTERS = [
+  ["all","الكل",r => true],
+  ["wait","في انتظار الاتصال",r => r.status === S[0]],
+  ["Adults","الكبار",r => r.group === "Adults"],
+  ["Kids","الأطفال",r => r.group === "Kids"],
+  ["exam","امتحان المستوى",r => r.level === "exam"],
+  ["zero","من الصفر",r => r.level === "zero"],
+  ["follow","قيد المتابعة (لم يدفعوا)",r => r.status !== S[3]]
+];
+const chips = [];
+const el = (t,c,x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+function link(href,text){ const a = el("a",null,text); a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; return a; }
+function wa(v){ let d = dg(v); if (d.startsWith("00")) d = d.slice(2); else if (d.startsWith("0")) d = "213" + d.slice(1); return "https://wa.me/" + d; }
+function igHref(v){ v = String(v || "").trim(); if (/^https?:\/\/(www\.)?instagram\.com\//i.test(v)) return v; if (/^(www\.)?instagram\.com\//i.test(v)) return "https://" + v; return null; }
+function igName(v){ const m = String(v).match(/instagram\.com\/([^/?#\s]+)/i); return m ? "@" + m[1] : v; }
+const norm = r => ({...r, status: S.includes(r.status) ? r.status : S[0], note: r.note || ""});
+function flash(cls,t){ say($("amsg"),cls,t); clearTimeout(flash.t); flash.t = setTimeout(() => $("amsg").className = "msg", 2500); }
+function mkChips(){
+  $("chips").textContent = ""; chips.length = 0;
+  FILTERS.forEach(f => { const b = el("button","chip"); b.type = "button"; b.onclick = () => { filt = f[0]; draw(); }; $("chips").appendChild(b); chips.push(b); });
+}
+async function save(r,patch){
+  try { await update(ref(db,"registrations/" + r.id), patch); flash("ok","تم الحفظ"); }
+  catch(_){ flash("err","تعذّر الحفظ، حاول مرة أخرى."); }
+}
+async function removeRow(r){
+  if (!confirm("حذف " + r.name + "؟")) return;
+  try { await remove(ref(db,"registrations/" + r.id)); flash("ok","تم الحذف"); }
+  catch(_){ flash("err","تعذّر الحذف."); }
+}
+function row(label, node){ const d = el("div","row"), s = el("span"); d.appendChild(el("b",null,label)); if (node instanceof Node) s.appendChild(node); else s.textContent = node || "—"; d.appendChild(s); return d; }
+function phoneCell(v){ const f = document.createDocumentFragment(); if (!v) { f.appendChild(document.createTextNode("—")); return f; } const t = el("span",null,v); t.style.direction = "ltr"; t.style.display = "inline-block"; f.appendChild(t); f.appendChild(link("tel:" + String(v).replace(/[^\d+]/g,""),"📞")); f.appendChild(link(wa(v),"💬")); return f; }
+function draw(){
+  const q = $("q").value.toLowerCase(), f = FILTERS.find(x => x[0] === filt)[2];
+  FILTERS.forEach((x,i) => { chips[i].textContent = x[1] + " (" + data.filter(x[2]).length + ")"; chips[i].setAttribute("aria-pressed", x[0] === filt); });
+  const list = data.filter(r => f(r) && (!q || ((r.name||"") + (r.phone||"") + (r.phone2||"") + (r.admin||"")).toLowerCase().includes(q)));
+  $("rows").textContent = "";
+  list.forEach(r => {
+    const idx = S.indexOf(r.status), c = SC[idx], card = el("article","mc");
+    card.style.setProperty("--c", c);
+    const top = el("div","mt"), l = el("div");
+    l.appendChild(el("h3",null,r.name));
+    l.appendChild(el("span","badge", (r.group === "Kids" ? "طفل" : "كبير") + " · " + r.age + " سنة"));
+    if (LV[r.level]) l.appendChild(el("span","badge",LV[r.level]));
+    top.appendChild(l); top.appendChild(el("span","date",r.date)); card.appendChild(top);
+    const st = el("div","steps"); S.forEach((_,i) => st.appendChild(el("i", i <= idx ? "on" : ""))); card.appendChild(st);
+    const sel = el("select","st");
+    S.forEach(x => { const o = el("option",null,x); o.value = x; sel.appendChild(o); });
+    sel.value = r.status; sel.style.background = c + "33"; sel.setAttribute("aria-label","الحالة");
+    sel.onchange = () => { r.status = sel.value; save(r,{status:r.status}); draw(); };
+    card.appendChild(sel);
+    card.appendChild(row("الأدمن", r.admin));
+    card.appendChild(row("هاتف 1", phoneCell(r.phone)));
+    card.appendChild(row("هاتف 2", phoneCell(r.phone2)));
+    const ih = igHref(r.instagram);
+    card.appendChild(row("انستغرام", ih ? link(ih, igName(r.instagram)) : (r.instagram || "")));
+    const loc = el("span"); loc.appendChild(document.createTextNode(r.location || "—"));
+    if (r.location || r.geo) loc.appendChild(link(r.geo || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(r.location),"🗺️"));
+    card.appendChild(row("الموقع", loc));
+    const ta = el("textarea"); ta.placeholder = "ملاحظة"; ta.value = r.note; ta.setAttribute("aria-label","ملاحظة");
+    ta.onchange = () => { r.note = ta.value; save(r,{note:r.note}); };
+    card.appendChild(ta);
+    const del = el("button","del","🗑 حذف"); del.type = "button"; del.onclick = () => removeRow(r); card.appendChild(del);
+    $("rows").appendChild(card);
+  });
+  $("count").textContent = list.length + " من " + data.length + " تسجيل";
+}
+
+$("lform").onsubmit = e => {
+  e.preventDefault();
+  if ($("pw").value !== TEACHER_PASSWORD) return say($("lmsg"),"err","كلمة السر خاطئة.");
+  $("pw").value = ""; $("lmsg").className = "msg";
+  filt = "all"; data = []; mkChips(); draw(); show("dash");
+  if (unsub) unsub();
+  unsub = onValue(ref(db,"registrations"), snap => {
+    const rows = [];
+    snap.forEach(c => { rows.push(norm({id:c.key, ...c.val()})); });
+    data = rows.reverse();
+    const a = document.activeElement;
+    if (!(a && a.tagName === "TEXTAREA")) draw();
+  }, () => flash("err","تعذّر التحميل."));
+};
+$("out").onclick = () => { if (unsub) unsub(); unsub = null; data = []; $("rows").textContent = ""; show("reg"); };
+$("q").oninput = draw;
+$("csv").onclick = () => {
+  const esc = v => '"' + String(v ?? "").replace(/"/g,'""') + '"';
+  const head = ["Date","Group","Name","Age","Admin","Phone1","Phone2","Instagram","Level","Location","Map","Status","Note"];
+  const csv = [head].concat(data.map(r => [r.date,r.group,r.name,r.age,r.admin,r.phone,r.phone2,r.instagram,r.level,r.location,r.geo,r.status,r.note])).map(r => r.map(esc).join(",")).join("\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + csv],{type:"text/csv;charset=utf-8"})); a.download = "registrations.csv"; a.click();
+};
+</script>
+
+<script type="text/plain" id="firebase-rules">
+// Paste in Firebase console > Realtime Database > Rules, then Publish.
+{
+  "rules": {
+    "registrations": {
+      ".read": true,
+      "$id": {
+        ".write": true,
+        ".validate": "newData.hasChildren(['group','name','age','admin','phone','phone2','level','location','status','note','date'])",
+        "group": { ".validate": "newData.val() === 'Adults' || newData.val() === 'Kids'" },
+        "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120" },
+        "age": { ".validate": "newData.isNumber() && newData.val() >= 4 && newData.val() <= 99" },
+        "admin": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120" },
+        "phone": { ".validate": "newData.isString() && newData.val().length >= 6 && newData.val().length <= 25" },
+        "phone2": { ".validate": "newData.isString() && newData.val().length >= 6 && newData.val().length <= 25" },
+        "instagram": { ".validate": "newData.isString() && newData.val().length <= 200 && newData.val().toLowerCase().contains('instagram.com/')" },
+        "level": { ".validate": "newData.val() === 'exam' || newData.val() === 'zero'" },
+        "location": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 400" },
+        "geo": { ".validate": "newData.isString() && newData.val().length <= 120" },
+        "status": { ".validate": "newData.isString() && newData.val().length <= 100" },
+        "note": { ".validate": "newData.isString() && newData.val().length <= 1000" },
+        "date": { ".validate": "newData.isString() && newData.val().length <= 20" },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}
+</script>
+</body></html>
