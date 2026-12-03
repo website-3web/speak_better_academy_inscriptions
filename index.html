@@ -172,8 +172,10 @@ const TEACHER_PASSWORD = "12345678910NH@@";
 const db = getDatabase(initializeApp(firebaseConfig));
 const $ = id => document.getElementById(id);
 let group = "Adults", geo = "", data = [], unsub = null, filt = "all";
-const S = ["تم التسجيل في انتظار الاتصال","تم الاتصال في انتظار نتيجة الامتحان","تم الامتحان في انتظار الانضمام للمجموعة والدفع","تم الدفع"];
-const SC = ["#f59e0b","#3b82f6","#8b5cf6","#22c55e"];
+const S = ["تم التسجيل في انتظار الاتصال","تم الاتصال، تبدأ من الصفر","تم الاتصال تم ارسال الامتحان","تم الامتحان تم ارسال الطلب","تم ارسال الطلب، تم ارسال رسالة لاعلام الطالب","تم استلام الطلب"];
+// Statuses saved before the list changed, mapped to the closest new one.
+const OLD = {"تم الاتصال في انتظار نتيجة الامتحان":S[2], "تم الامتحان في انتظار الانضمام للمجموعة والدفع":S[3], "تم الدفع":S[5]};
+const SC = ["#f59e0b","#14b8a6","#3b82f6","#8b5cf6","#ec4899","#22c55e"];
 const LV = {exam:"📝 امتحان المستوى", zero:"🌱 البداية من الصفر"};
 
 function show(id){ ["reg","login","dash"].forEach(s => $(s).classList.toggle("hidden", s !== id)); $("wrap").classList.toggle("wide", id === "dash"); }
@@ -248,7 +250,7 @@ const FILTERS = [
   ["Kids","الأطفال",r => r.group === "Kids"],
   ["exam","امتحان المستوى",r => r.level === "exam"],
   ["zero","من الصفر",r => r.level === "zero"],
-  ["follow","قيد المتابعة (لم يدفعوا)",r => r.status !== S[3]]
+  ["follow","قيد المتابعة (لم يستلموا الطلب)",r => r.status !== S[5]]
 ];
 const chips = [];
 const el = (t,c,x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -256,7 +258,7 @@ function link(href,text){ const a = el("a",null,text); a.href = href; a.target =
 function wa(v){ let d = dg(v); if (d.startsWith("00")) d = d.slice(2); else if (d.startsWith("0")) d = "213" + d.slice(1); return "https://wa.me/" + d; }
 function igHref(v){ v = String(v || "").trim(); if (/^https?:\/\/(www\.)?instagram\.com\//i.test(v)) return v; if (/^(www\.)?instagram\.com\//i.test(v)) return "https://" + v; return null; }
 function igName(v){ const m = String(v).match(/instagram\.com\/([^/?#\s]+)/i); return m ? "@" + m[1] : v; }
-const norm = r => ({...r, status: S.includes(r.status) ? r.status : S[0], note: r.note || ""});
+const norm = r => { const st = OLD[r.status] || r.status; return {...r, status: S.includes(st) ? st : S[0], note: r.note || ""}; };
 function flash(cls,t){ say($("amsg"),cls,t); clearTimeout(flash.t); flash.t = setTimeout(() => $("amsg").className = "msg", 2500); }
 function mkChips(){
   $("chips").textContent = ""; chips.length = 0;
